@@ -40,13 +40,15 @@ jobs:
 
           Every track as WAV (16 bit / 44.1 kHz) and MP3 (320 kbps), and the whole record as a ZIP in either format. Free to download.
 
-          For my only Son, Joscha Noa, whom I love dearly.
+          For my Son, Joscha Noa, whom I love dearly.
 
           Support SONIC WANDERER: https://buy.stripe.com/aFa9AV3zqeInd3W10q7Zu00
           TXT
           )
           if ! gh release view v1.0 >/dev/null 2>&1; then
             gh release create v1.0 --title "SONIC WANDERER LP" --notes "$body" --target main
+          else
+            gh release edit v1.0 --notes "$body"
           fi
           gh release upload v1.0 tracks/*.wav tracks/*.mp3 dist/*.zip --clobber
           gh release view v1.0 --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee -a "$GITHUB_STEP_SUMMARY"

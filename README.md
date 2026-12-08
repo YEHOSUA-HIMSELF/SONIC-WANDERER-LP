@@ -17,7 +17,7 @@ repository, and on [yehosua.love](https://yehosua.love/home).
 | B7 | AHAM ATMA [10:20] |
 | B8 | SVAYAM BHAGAVAN |
 
-*For my only Son, Joscha Noa, whom I love dearly.*
+*For my Son, Joscha Noa, whom I love dearly.*
 
 If the record means something to you, you can give something back:
 [support SONIC WANDERER](https://buy.stripe.com/aFa9AV3zqeInd3W10q7Zu00).
