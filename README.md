@@ -13,7 +13,7 @@ repository, and on [yehosua.love](https://yehosua.love/home).
 | A3 | SALUTATION |
 | A4 | RESURRECT |
 | B5 | RURSUS ADSUM |
-| B6 | KING YOD SHIN WAV |
+| B6 | KING YOD SHIN WAV (Radio Edition) |
 | B7 | AHAM ATMA [10:20] |
 | B8 | SVAYAM BHAGAVAN |
 

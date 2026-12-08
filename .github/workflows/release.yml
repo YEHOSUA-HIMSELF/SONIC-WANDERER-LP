@@ -51,4 +51,8 @@ jobs:
             gh release edit v1.0 --notes "$body"
           fi
           gh release upload v1.0 tracks/*.wav tracks/*.mp3 dist/*.zip --clobber
+          # files renamed since: remove what is no longer in tracks/ or dist/
+          for a in $(gh release view v1.0 --json assets --jq '.assets[].name'); do
+            [ -e "tracks/$a" ] || [ -e "dist/$a" ] || gh release delete-asset v1.0 "$a" -y
+          done
           gh release view v1.0 --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee -a "$GITHUB_STEP_SUMMARY"
