@@ -1,0 +1,52 @@
+name: Release
+
+# Publishes the files in tracks/ and the two whole-record ZIPs as the release
+# "SONIC WANDERER LP" (tag v1.0). The website links to these release files.
+
+on:
+  push:
+    branches: [main]
+    paths: ["tracks/**", "scripts/**", "cover.jpg", ".github/workflows/release.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Count
+        id: count
+        run: echo "n=$(ls tracks/*.wav tracks/*.mp3 2>/dev/null | wc -l)" >> "$GITHUB_OUTPUT"
+      - name: Waiting for all sixteen files
+        if: steps.count.outputs.n != '16'
+        run: echo "::notice::${{ steps.count.outputs.n }} of 16 files in tracks/. Nothing published yet."
+      - name: ZIPs
+        if: steps.count.outputs.n == '16'
+        run: python3 scripts/make_zips.py dist
+      - name: Release
+        if: steps.count.outputs.n == '16'
+        run: |
+          body=$(cat <<'TXT'
+          YEHOSUA HIMSELF — SONIC WANDERER LP (SGD Recordings, SGD-LP001, 2026).
+
+          Every track as WAV (16 bit / 44.1 kHz) and MP3 (320 kbps), and the whole record as a ZIP in either format. Free to download.
+
+          For my only Son, Joscha Noa, whom I love dearly.
+
+          Support SONIC WANDERER: https://buy.stripe.com/aFa9AV3zqeInd3W10q7Zu00
+          TXT
+          )
+          if ! gh release view v1.0 >/dev/null 2>&1; then
+            gh release create v1.0 --title "SONIC WANDERER LP" --notes "$body" --target main
+          fi
+          gh release upload v1.0 tracks/*.wav tracks/*.mp3 dist/*.zip --clobber
+          gh release view v1.0 --json assets --jq '.assets[] | "\(.name) \(.size)"' | tee -a "$GITHUB_STEP_SUMMARY"
