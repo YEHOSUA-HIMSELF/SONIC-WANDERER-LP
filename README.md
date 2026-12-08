@@ -22,5 +22,4 @@ repository, and on [yehosua.love](https://yehosua.love/home).
 If the record means something to you, you can give something back:
 [support SONIC WANDERER](https://buy.stripe.com/aFa9AV3zqeInd3W10q7Zu00).
 
-© 2026 SGD Recordings. All rights reserved. Free to download and play;
-not for resale or redistribution.
+© 2026 SGD Recordings.
